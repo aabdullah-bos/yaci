@@ -23,10 +23,14 @@ different storage backends as needed. I also wanted a caching implementation who
 
 To install the package run: `pip install yaci`
 
-## Developing Using Docker
+## Developing
 
-The docker directory contains a Dockerfile that can be used to build a docker image which can be used for development. See the README.md in the docker directory for more help.
+Development uses [uv](https://docs.astral.sh/uv/), and the packaging is standard (`pyproject.toml` with setuptools), so plain `pip install .` also works. To run the tests in a fresh virtual environment:
 
-## Using Pipenv
+```sh
+uv venv .venv
+uv pip install --python .venv/bin/python . --group test
+cd tests && ../.venv/bin/python -m pytest --cov=yaci -v
+```
 
-If you'd like to use Pipenv to mange this package in a development environment just run the command `pipenv install` in the top level of the repository.
+The test dependencies live in the `test` dependency group in `pyproject.toml`.
