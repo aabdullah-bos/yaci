@@ -1,17 +1,11 @@
 """
 This module contains the abstraction for the
 """
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import division
-from __future__ import unicode_literals
 
 import abc
-import six  # For Python 2, Python 3 interoperability
 
 
-@six.add_metaclass(abc.ABCMeta)
-class CacheStorage():
+class CacheStorage(metaclass=abc.ABCMeta):
     @abc.abstractmethod
     def store(self, key, value):
         """

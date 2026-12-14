@@ -1,5 +1,3 @@
-from __future__ import unicode_literals
-
 from . import base_storage
 
 
@@ -83,7 +81,7 @@ class NoopDictStorage(DictStorage):
     """
 
     def __init__(self):
-        super(NoopDictStorage, self).__init__()
+        super().__init__()
 
     def store(self, key, value):
         """

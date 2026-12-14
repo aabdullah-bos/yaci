@@ -1,18 +1,13 @@
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import division
-from __future__ import unicode_literals
-
-import mock
+from unittest.mock import MagicMock
 
 from yaci import cache_manager
 
 
-class TestCacheManager(object):
+class TestCacheManager:
 
     def setup_method(self):
         self.test_storage = {'foo': 'bar', 'baz': 'boo'}
-        self.mock_storage = mock.MagicMock()
+        self.mock_storage = MagicMock()
         self.mock_storage.get.side_effect = self.getitem
         self.mock_storage.store.side_effect = self.setitem
         self.mock_storage.cached.side_effect = lambda x: x in self.test_storage

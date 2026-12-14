@@ -36,7 +36,7 @@ jobs:
         run: uv venv --no-python-downloads --python "${{ steps.setup-python.outputs.python-path }}" "$RUNNER_TEMP/venv"
 
       - name: Install package and test dependencies
-        run: uv pip install --python "$RUNNER_TEMP/venv/bin/python" . pytest pytest-cov mock
+        run: uv pip install --python "$RUNNER_TEMP/venv/bin/python" . pytest pytest-cov
 
       - name: Run tests
         working-directory: tests
