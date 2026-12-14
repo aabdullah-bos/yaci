@@ -1,8 +1,3 @@
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import division
-from __future__ import unicode_literals
-
 import pytest
 import random
 import base_test_cache_storage
@@ -24,7 +19,7 @@ class TestDictStorage(base_test_cache_storage.BaseTestCacheStorage):
         return 'foo'
 
 
-class TestNoopDictStorage(object):
+class TestNoopDictStorage:
     value = 8
     key = 'foo'
 

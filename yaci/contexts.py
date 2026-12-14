@@ -28,7 +28,7 @@ def cache(storage=None):
 
 # I am not sure that this is actually useful, but I'll leave it
 # here for now
-class CacheContext(object):
+class CacheContext:
     """
     Implementation of the Context Manager Protocol that can be used iwth
     a CacheManager.

@@ -3,15 +3,8 @@ This module provides a caching interface that resembles a dictionary
 The storage interface is expected to comply with the base_storage.CacheStorage
 interface/abstraction.
 """
-from __future__ import absolute_import
-from __future__ import print_function
-from __future__ import division
-from __future__ import unicode_literals
 
-try:
-    from collections.abc import MutableMapping  # Python 3.x
-except ImportError:
-    from collections import MutableMapping  # Python 2.x
+from collections.abc import MutableMapping
 
 
 class CacheMissError(KeyError):
