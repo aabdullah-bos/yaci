@@ -28,11 +28,11 @@ class TestNoopDictStorage(object):
     value = 8
     key = 'foo'
 
-    def setup(self):
+    def setup_method(self):
         self.storage = dict_storage.NoopDictStorage()
         self.storage.store(self.key, self.value)
 
-    def teardown(self):
+    def teardown_method(self):
         pass
 
     def test_key_value_store(self):

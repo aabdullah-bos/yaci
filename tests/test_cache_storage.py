@@ -10,7 +10,7 @@ from yaci import cache_manager
 
 class TestCacheManager(object):
 
-    def setup(self):
+    def setup_method(self):
         self.test_storage = {'foo': 'bar', 'baz': 'boo'}
         self.mock_storage = mock.MagicMock()
         self.mock_storage.get.side_effect = self.getitem
@@ -24,7 +24,7 @@ class TestCacheManager(object):
     def setitem(self, key, value):
         self.test_storage[key] = value
 
-    def teardown(self):
+    def teardown_method(self):
         pass
 
     def test_init(self):
