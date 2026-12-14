@@ -35,8 +35,8 @@ jobs:
       - name: Create venv from the setup-python interpreter
         run: uv venv --no-python-downloads --python "${{ steps.setup-python.outputs.python-path }}" "$RUNNER_TEMP/venv"
 
-      - name: Install package and test dependencies
-        run: uv pip install --python "$RUNNER_TEMP/venv/bin/python" . pytest pytest-cov
+      - name: Install package and the test dependency group
+        run: uv pip install --python "$RUNNER_TEMP/venv/bin/python" . --group test
 
       - name: Run tests
         working-directory: tests

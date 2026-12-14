@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yaci"
+dynamic = ["version"]
+description = "Yet Another Cache Implementation"
+readme = "README.md"
+authors = [{ name = "Aquil H. Abdullah", email = "aquil.abdullah@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+
+[dependency-groups]
+test = ["pytest", "pytest-cov"]
+
+[tool.setuptools]
+packages = ["yaci"]
+
+[tool.setuptools.dynamic]
+version = { attr = "yaci.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
