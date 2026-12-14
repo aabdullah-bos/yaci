@@ -22,12 +22,12 @@ class BaseTestCacheStorage(object):
     def generate_key(self):
         raise NotImplementedError("To be implemented by subclass")
 
-    def setup(self):
+    def setup_method(self):
         self.storage = self.create_cache_storage()
         self.key = self.generate_key()
         self.value = self.generate_value()
 
-    def teardown(self):
+    def teardown_method(self):
         self.cleanup_cache_storage(self.storage)
 
     def test_key_value_store(self):
