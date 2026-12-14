@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "yaci"
 dynamic = ["version"]
 description = "Yet Another Cache Implementation"
 readme = "README.md"
+license = "MIT"
 authors = [{ name = "Aquil H. Abdullah", email = "aquil.abdullah@gmail.com" }]
 requires-python = ">=3.11"
 dependencies = []
