@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    env:
+      UV_PYTHON_DOWNLOADS: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: setup-python
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: "false"
+
+      - name: Create venv from the setup-python interpreter
+        run: uv venv --no-python-downloads --python "${{ steps.setup-python.outputs.python-path }}" "$RUNNER_TEMP/venv"
+
+      - name: Install package and test dependencies
+        run: uv pip install --python "$RUNNER_TEMP/venv/bin/python" . pytest pytest-cov mock
+
+      - name: Run tests
+        working-directory: tests
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest --cov=yaci -v'
